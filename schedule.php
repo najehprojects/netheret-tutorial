@@ -26,7 +26,9 @@ $jobs = getEngineerSchedule($pdo, (int)$_SESSION['user_id']);
       <?php foreach ($jobs as $job): ?>
         <tr>
           <td><?= htmlspecialchars($job['scheduled_start']) ?></td>
-          <!-- TODO 1: show the ticket title, site postcode and job brief, escaped -->
+          <td><?= htmlspecialchars($job['ticket_title']) ?></td>
+          <td><?= htmlspecialchars($job['site_postcode']) ?></td>
+          <td><?= htmlspecialchars($job['job_brief'] ?? '') ?></td>
         </tr>
       <?php endforeach; ?>
       </tbody>

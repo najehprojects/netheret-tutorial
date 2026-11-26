@@ -5,8 +5,7 @@ require __DIR__ . '/includes/queries.php';
 requireLogin();
 
 $term = trim($_GET['q'] ?? '');
-// TODO 2: if $term is not empty, set $articles = searchKnowledge($pdo, $term);
-//         otherwise load all articles ordered by title
+$articles = $term !== '' ? searchKnowledge($pdo, $term): $pdo->query("SELECT id, title, category FROM knowledge_articles ORDER BY")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,8 +19,15 @@ $term = trim($_GET['q'] ?? '');
     <button type="submit">Search</button>
   </form>
 
-  <?php /* TODO 3: loop over $articles. For each, show the title and category (escaped).
-           If there are no results, show "No articles found." */ ?>
+  <?php if (empty($articles)): ?>
+    <p>No articles found.</p>
+  <?php else: ?>
+    <ul>
+        <?php foreach ($articles as $a): ?>
+            <li><?= htmlspecialchars($a['title']) ?> (<?= htmlspecialchars($a['category']) ?>)</li>
+        <?php endforeach; ?>    
+    </ul> 
+  <?php endif; ?>  
 </main>
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <?php
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/db.php';
@@ -40,23 +41,34 @@ $urgent = (int)$pdo->query("SELECT COUNT(*) FROM tickets WHERE priority = 'urgen
 fetch('api_ticket_stats.php?by=status')
   .then(response => response.json())
   .then(rows => {
-    
-    $labels rows.map(row => row.label);
-    $values rows.map(row => Number(row.total));
+    // TODO 1: make two arrays: labels (from row.label) and values (Number(row.total))
+    const labels = rows.map(row => row.label);
+    const values = rows.map(row => Number(row.total));
 
-    new Chart(document.getElementById('statusChart'), {
+    // TODO 2: create the chart
+     new Chart(document.getElementById('statusChart'), {
       type: 'bar',
       data: { labels: labels, datasets: [{ label: 'Tickets', data: values, backgroundColor: '#0072B2' }] },
-      options: {
+       options: {
         plugins: { legend: { display: false } },
-        scales: {
+         scales: {
           y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Number of tickets' } },
           x: { title: { display: true, text: 'Status' } }
         }
-      }
-    });
+       }
+     });
 
     // TODO 3: fill the table body with one row per status, so the data is also available as text
+    const tbody = document.querySelector('#statusTable tbody');
+    rows.forEach(row => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('td');
+        const td = document.createElement('td');
+        th.textContent = row.label;
+        td.textContent = row.total;
+        tr.append (th, td);
+        tbody.appendChild(tr);
+    });
   })
   .catch(error => console.error('Could not load stats:', error));
 </script>

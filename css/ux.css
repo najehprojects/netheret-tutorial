@@ -148,3 +148,44 @@ input, select, textarea{
   width: 100%;
   max-width: 30rem;
 }
+
+:root { 
+  --focus: #b45309; 
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link { 
+  position: absolute; 
+  left: -999px; 
+}
+/* TODO 2: when the skip link has focus, move it to left 1rem, top 1rem, with a white background and padding 0.5rem */
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #ffffff;
+  padding: 0.5rem;
+}
+
+button:hover { 
+  background: #003d80; 
+}
+/* TODO 3: buttons get cursor: pointer; links change underline thickness on hover and on focus */
+button {
+  cursor: pointer;
+}
+
+a:hover, a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.tooltip { 
+  display: none; 
+}
+/* TODO 4: show the tooltip when the help button is hovered OR focused */
+.help:hover + .tooltip, .help:focus + .tooltip {
+  display: inline;
+}

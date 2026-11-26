@@ -7,6 +7,7 @@
 <title>Netheret</title>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 <div class="page">
  <img src="images/logo.svg" alt="Netheret IT Support Solutions" width="120" height="40">
   <nav aria-label="Main">
@@ -27,7 +28,8 @@
 
     <p>Ticket 41: <span class="status-open">▲ Open</span></p>
     <p>Ticket 38: <span class="status-resolved">✔ Resolved</span></p>
-    <span class="help">? <span class="tooltip">Urgent means the whole office is offline.</span></span>
+    <button type="button" class="help" aria-describedby="tip1">?</button>
+    <span id="tip1" role="tooltip" class="tooltip">Urgent means the whole office is offline.</span>
   </section>
   <aside class="recent">
     <h2>Recent tickets</h2>
@@ -38,6 +40,7 @@
     <div class="toast">Ticket logged</div>
   </aside>
 </main>
+
 
 <footer>Netheret IT Support Solutions</footer>
 </body>
